@@ -53,6 +53,7 @@ import com.diozero.api.SerialConstants.Parity;
 import com.diozero.api.SerialConstants.StopBits;
 import com.diozero.api.SpiClockMode;
 import com.diozero.devices.PCA9685;
+import com.diozero.internal.provider.mock.devices.MockAt24c512c;
 import com.diozero.internal.provider.mock.devices.MockPca9685;
 import com.diozero.internal.spi.AnalogInputDeviceInterface;
 import com.diozero.internal.spi.AnalogOutputDeviceInterface;
@@ -330,6 +331,8 @@ public class MockDeviceFactory extends BaseNativeDeviceFactory {
 		switch (address) {
 		case PCA9685.DEFAULT_ADDRESS:
 			return new MockPca9685(key);
+		case MockAt24c512c.DEFAULT_ADDRESS:
+			return new MockAt24c512c(key, controller, address);
 		default:
 			throw new UnsupportedOperationException("Not yet implemented");
 		}
